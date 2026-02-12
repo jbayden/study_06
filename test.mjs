@@ -30,9 +30,9 @@ async function assert(name, condition) {
 
   // Clear all items from Supabase before tests
   await page.evaluate(async () => {
-    const { data } = await window.supabase.from('shopping_items').select('id');
+    const { data } = await window.db.from('shopping_items').select('id');
     if (data && data.length > 0) {
-      await window.supabase.from('shopping_items').delete().in('id', data.map(i => i.id));
+      await window.db.from('shopping_items').delete().in('id', data.map(i => i.id));
     }
   });
   await page.reload();
